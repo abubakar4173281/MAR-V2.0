@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Winning Product Sheet</title>
+  <link rel="icon" type="image/png" href="MAR.png">
+  <!-- Font Awesome 6 (free CDN) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- jsPDF & html2canvas CDNs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- External CSS -->
+  <link rel="stylesheet" href="productdetail.css">
+</head>
+<body>
+
+<div class="app-container">
+
+  <!-- HEADER with MAR & About Us button -->
+  <header class="main-header">
+    <div class="logo-area">
+      <i class="fas fa-chart-line"></i>
+      <h1>Detail Products</h1>
+      <span class="badge-pro">v2.1 · MAR Intelligence</span>
+    </div>
+    <nav class="navbar">
+        <!-- In index.html, update the About Us button -->
+      <a href="../homepages/homepage.html" class="nav-btn"><i class="fas fa-home"></i> Home</a>
+      <!-- <button class="nav-btn active" id="navHomeBtn"><i class="fas fa-home"></i> Home</button> -->
+      <button class="nav-btn" id="navAddBtn"><i class="fas fa-plus-circle"></i> Add Product</button>
+      <button class="nav-btn" id="navExportPdfBtn"><i class="fas fa-file-pdf"></i> <span>Export PDF</span></button>
+      <a href="info.html" class="nav-btn"> Info</a>
+
+    </nav>
+  </header>
+
+  <main class="dashboard-main">
+
+    <!-- Product Form Card -->
+    <section class="card form-card" id="productFormSection">
+      <div class="card-header">
+        <h2><i class="fas fa-cube"></i> Product Intelligence Form</h2>
+        <p>Enter winning product data — validated fields & real-time preview</p>
+      </div>
+      <form id="productForm" novalidate>
+        <div class="form-group">
+          <label for="productName"><i class="fas fa-tag"></i> Product Name *</label>
+          <input type="text" id="productName" name="productName" placeholder="e.g., UltraGlow LED Mask" required minlength="2" maxlength="120">
+        </div>
+        <div class="form-group">
+          <label for="productRating"><i class="fas fa-star"></i> Product Rating (0.0 – 5.0) *</label>
+          <input type="number" id="productRating" name="productRating" step="0.1" min="0" max="5" placeholder="0 to 5" required>
+          <div class="star-rating-preview" id="starPreview">
+            <span class="star-icon"><i class="far fa-star"></i></span>
+            <span class="rating-value" id="ratingValuePreview">0.0</span>
+          </div>
+        </div>
+        <!-- PKR currency field with Pakistani Rupee -->
+        <div class="form-group">
+          <label for="productCost"><i class="fas fa-rupee-sign"></i> Product Cost (PKR) *</label>
+          <input type="number" id="productCost" name="productCost" step="0.01" min="0" placeholder="Enter cost in Pakistani Rupees" required>
+        </div>
+        <div class="form-group">
+          <label for="creativeLink"><i class="fas fa-video"></i> Creative Link (Ad / Media)</label>
+          <input type="url" id="creativeLink" name="creativeLink" placeholder="https://example.com/creative.mp4">
+        </div>
+        <div class="form-group">
+          <label for="sourcingUrl"><i class="fas fa-store"></i> Sourcing URL (Supplier)</label>
+          <input type="url" id="sourcingUrl" name="sourcingUrl" placeholder="https://website.xyz.com/product...">
+        </div>
+        <div class="form-group">
+          <label for="competitorDetails"><i class="fas fa-chart-simple"></i> Competitor Details</label>
+          <textarea id="competitorDetails" name="competitorDetails" rows="3" placeholder="List main competitors, price gaps, USP analysis..."></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" id="addProductBtn" class="btn btn-primary"><i class="fas fa-save"></i> Add Product</button>
+          <button type="button" id="updateProductBtn" class="btn btn-warning" style="display: none;"><i class="fas fa-pen-alt"></i> Update Product</button>
+          <button type="reset" id="resetFormBtn" class="btn btn-secondary"><i class="fas fa-undo-alt"></i> Clear</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Controls: Search, Filter, Sort -->
+    <section class="card controls-card">
+      <div class="card-header">
+        <h2><i class="fas fa-sliders-h"></i> Data Controls</h2>
+        <p>Refine, filter & sort your product catalog</p>
+      </div>
+      <div class="controls-grid">
+        <div class="control-item search-wrapper">
+          <label for="searchInput"><i class="fas fa-search"></i> Search</label>
+          <input type="text" id="searchInput" placeholder="Product name, competitor keyword..." autocomplete="off">
+        </div>
+        <div class="control-item">
+          <label for="filterSelect"><i class="fas fa-filter"></i> Filter by</label>
+          <select id="filterSelect">
+            <option value="all">All Products</option>
+            <option value="rating-high">Rating ≥ 4.0</option>
+            <option value="rating-low">Rating ≤ 2.5</option>
+            <option value="cost-low">Cost under 2500 PKR</option>
+            <option value="cost-high">Cost over 8000 PKR</option>
+          </select>
+        </div>
+        <div class="control-item sort-group">
+          <label><i class="fas fa-arrow-up-wide-short"></i> Sort by</label>
+          <div class="sort-buttons">
+            <button id="sortByNameAsc" class="btn-sort"><i class="fas fa-sort-alpha-down"></i> Name</button>
+            <button id="sortByRatingDesc" class="btn-sort"><i class="fas fa-star"></i> Rating ↓</button>
+            <button id="sortByCostAsc" class="btn-sort"><i class="fas fa-rupee-sign"></i> Cost ↑</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Table Display -->
+    <section class="card products-display-card" id="productsDisplaySection">
+      <div class="card-header">
+        <h2><i class="fas fa-boxes"></i> Product Inventory <span id="productCountBadge">(0 items)</span></h2>
+        <button id="exportPdfBtnInline" class="btn btn-accent"><i class="fas fa-download"></i> Download as PDF</button>
+      </div>
+      <div class="table-responsive-wrapper">
+        <table class="product-table" id="productTable">
+          <thead>
+            <tr><th>Product Name</th><th>Rating ★</th><th>Cost (PKR)</th><th>Creative Link</th><th>Sourcing URL</th><th>Competitor Details</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="productTableBody">
+            <tr class="empty-row-message"><td colspan="7"><div class="empty-state"><i class="fas fa-database"></i> No products yet. Add your first winning product!</div></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="dashboard-footer">
+      <p><i class="fas fa-chart-line"></i> Winning Product Research Tool — Real-time analytics | <span id="totalProductsFooter">0</span> products tracked</p>
+      <div class="mar-footer">
+        <i class="fas fa-copyright"></i> All rights reserved — <strong>MAR</strong> (Muhammad Abubakr Rashid) • Intelligence Agency
+      </div>
+    </footer>
+  </main>
+</div>
+
+<script src="productdetail.js"></script>
+<!-- PDF Report Generator Script -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="../pdfganeratorpages/pdf.js"></script>
+</body>
+</html>

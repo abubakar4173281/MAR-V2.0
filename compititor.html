@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Competitor Analyzer | MAR Market Intelligence</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Chart.js for visual analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <!-- External CSS -->
+  <link rel="stylesheet" href="compititor.css">
+  <style>
+    /* Competitor Analyzer Specific Styles */
+    .analyzer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    
+    .competitor-form {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      border: 1px solid var(--gray-light);
+    }
+    
+    .competitor-item {
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      transition: var(--transition);
+    }
+    
+    .competitor-item:hover {
+      background: #f1f5f9;
+      transform: translateX(5px);
+    }
+    
+    .competitor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+    
+    .competitor-name {
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 1rem;
+    }
+    
+    .competitor-price {
+      font-weight: 600;
+      color: var(--primary-light);
+    }
+    
+    .strength-badge {
+      background: #d1fae5;
+      color: #065f46;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 0.7rem;
+    }
+    
+    .weakness-badge {
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 0.7rem;
+    }
+    
+    .market-gap-card {
+      background: linear-gradient(135deg, #fef5e7 0%, #fff9ef 100%);
+      border-radius: 20px;
+      padding: 1.25rem;
+      margin-top: 1rem;
+    }
+    
+    .gap-score {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary-light);
+    }
+    
+    .recommendation-list {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .recommendation-list li {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--gray-light);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .recommendation-list li i {
+      color: var(--success);
+    }
+    
+    .price-comparison {
+      margin-top: 1rem;
+    }
+    
+    .price-bar {
+      height: 8px;
+      background: var(--gray-light);
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    
+    .price-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary-light), var(--accent));
+      border-radius: 10px;
+      transition: width 0.5s ease;
+    }
+    
+    .action-buttons {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    
+    .icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 8px;
+      transition: var(--transition);
+    }
+    
+    .icon-btn.edit-btn:hover { background: #eef2ff; color: var(--warning); }
+    .icon-btn.delete-btn:hover { background: #fee2e2; color: var(--danger); }
+    
+    .insight-tag {
+      display: inline-block;
+      background: #e0e7ff;
+      color: #3730a3;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      margin: 4px 4px 0 0;
+    }
+    
+    @media (max-width: 768px) {
+      .analyzer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  
+  <header class="main-header">
+    <div class="logo-area">
+      <i class="fas fa-chart-line"></i>
+      <div class="logo-text">
+        <h1>Competitor Analytics</h1>
+        <span class="badge-pro">v2.0 · MAR Intelligence Agency</span>
+      </div>
+    </div>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+      <i class="fas fa-bars"></i>
+    </button>
+    <nav class="navbar" id="navbar">
+      <a href="../homepages/homepage.html" class="nav-btn"><i class="fas fa-home"></i> <span>Home</span></a>
+      <a href="../productdetailspages/productdetail.html" class="nav-btn"><i class="fas fa-plus-circle"></i> <span>Add Product</span></a>
+      <a href="../calculatorpages/calculator.html" class="nav-btn"><i class="fas fa-chart-line"></i> <span>Profit Calc</span></a>
+      <a href="../infopages/info.html" class="nav-btn"><i class="fas fa-info-circle"></i> <span>About Us</span></a>
+      <button class="nav-btn" id="navExportPdfBtn"><i class="fas fa-file-pdf"></i> <span>Export PDF</span></button>
+    </nav>
+  </header>
+
+  <main class="dashboard-main">
+    
+    <div class="mobile-welcome">
+      <i class="fas fa-chart-simple"></i>
+      <div>
+        <h3>Competitor Analyzer</h3>
+        <p>Analyze competitors & find market gaps</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2><i class="fas fa-chart-simple"></i> Competitor Intelligence</h2>
+        <p>Analyze competitor products, pricing strategies, and market gaps to stay ahead</p>
+      </div>
+      
+      <div class="analyzer-grid">
+        <!-- Left Side: Add Competitor Form -->
+        <div>
+          <div class="competitor-form">
+            <h3 style="margin-bottom: 1rem; color: var(--primary-dark);">
+              <i class="fas fa-plus-circle"></i> Add Competitor
+            </h3>
+            <div class="form-group">
+              <label><i class="fas fa-building"></i> Competitor Name</label>
+              <input type="text" id="compName" placeholder="e.g., GlowTech, SkinPro, Lumina" class="form-input">
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-tag"></i> Product Name</label>
+              <input type="text" id="compProduct" placeholder="e.g., LED Face Mask" class="form-input">
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-rupee-sign"></i> Price (PKR)</label>
+              <input type="number" id="compPrice" placeholder="0" step="0.01" class="form-input">
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-star"></i> Rating (0-5)</label>
+              <input type="number" id="compRating" placeholder="0" step="0.1" min="0" max="5" class="form-input">
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-chart-line"></i> Market Share (%)</label>
+              <input type="number" id="compMarketShare" placeholder="0" step="0.1" min="0" max="100" class="form-input">
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-check-circle"></i> Strengths</label>
+              <input type="text" id="compStrengths" placeholder="e.g., Premium quality, Fast shipping" class="form-input">
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-exclamation-triangle"></i> Weaknesses</label>
+              <input type="text" id="compWeaknesses" placeholder="e.g., Expensive, Poor customer service" class="form-input">
+            </div>
+            <div class="form-actions">
+              <button id="addCompetitorBtn" class="btn btn-primary"><i class="fas fa-save"></i> Add Competitor</button>
+              <button id="resetCompFormBtn" class="btn btn-secondary"><i class="fas fa-undo-alt"></i> Clear</button>
+            </div>
+          </div>
+          
+          <!-- Market Gap Analysis -->
+          <div class="market-gap-card" id="marketGapCard">
+            <h3><i class="fas fa-chart-line"></i> Market Gap Analysis</h3>
+            <div style="margin-top: 1rem;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                <span>Market Opportunity Score</span>
+                <span id="opportunityScore" class="gap-score">0</span>
+              </div>
+              <div class="price-bar">
+                <div id="opportunityBar" class="price-fill" style="width: 0%"></div>
+              </div>
+              <p id="marketInsight" style="margin-top: 1rem; color: var(--text-medium); font-size: 0.85rem;"></p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Right Side: Competitors List & Analysis -->
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h3><i class="fas fa-users"></i> Competitors (<span id="competitorCount">0</span>)</h3>
+            <button id="clearAllCompetitors" class="btn btn-secondary" style="padding: 6px 12px;">
+              <i class="fas fa-trash-alt"></i> Clear All
+            </button>
+          </div>
+          <div id="competitorsList" style="max-height: 500px; overflow-y: auto;">
+            <!-- Dynamic competitor cards will appear here -->
+            <div class="empty-state">
+              <i class="fas fa-chart-simple"></i>
+              <p>No competitors added. Add your first competitor to start analysis!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Price Comparison Chart -->
+      <div class="chart-container" style="margin-top: 1.5rem;">
+        <h3 style="margin-bottom: 1rem;"><i class="fas fa-chart-bar"></i> Price Comparison Matrix</h3>
+        <canvas id="priceChart" style="max-height: 300px; width: 100%;"></canvas>
+      </div>
+      
+      <!-- Strategic Recommendations -->
+      <div class="card" style="margin-top: 1rem; background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%);">
+        <div class="card-header">
+          <h2><i class="fas fa-lightbulb"></i> Strategic Recommendations</h2>
+          <p>Based on competitor analysis and market gaps</p>
+        </div>
+        <ul id="recommendationsList" class="recommendation-list">
+          <li><i class="fas fa-plus-circle"></i> Add competitors to see recommendations</li>
+        </ul>
+      </div>
+      
+      <!-- Keyboard Shortcuts -->
+      <div class="keyboard-hint">
+        <span><kbd>Ctrl + N</kbd> New competitor</span>
+        <span><kbd>Ctrl + R</kbd> Reset form</span>
+        <span><kbd>Enter</kbd> Add competitor</span>
+        <span><kbd>Delete</kbd> Remove selected</span>
+      </div>
+    </div>
+    
+    <footer class="dashboard-footer">
+      <p><i class="fas fa-chart-line"></i> Competitor Analyzer — Real-time market intelligence | MAR Business Intelligence</p>
+      <div class="mar-footer">
+        <i class="fas fa-copyright"></i> All rights reserved — <strong>MAR</strong> (Muhammad Abubakr Rashid) • Intelligence Agency
+      </div>
+    </footer>
+  </main>
+</div>
+
+<script src="compititor.js"></script>
+<!-- PDF Report Generator Script -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="../pdfganeratorpages/pdf.js"></script>
+</body>
+</html>

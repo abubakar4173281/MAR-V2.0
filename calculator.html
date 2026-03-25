@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Profit Calculate</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Chart.js for visual analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <!-- External CSS -->
+  <link rel="stylesheet" href="calculator.css">
+</head>
+<body>
+
+<div class="app-container">
+  
+  <header class="main-header">
+    <div class="logo-area">
+      <i class="fas fa-chart-line"></i>
+      <div class="logo-text">
+        <h1>Profit Analysis</h1>
+        <span class="badge-pro">v2.0 · MAR Intelligence</span>
+      </div>
+    </div>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+      <i class="fas fa-bars"></i>
+    </button>
+    <nav class="navbar" id="navbar">
+      <a href="../homepages/homepage.html" class="nav-btn"><i class="fas fa-home"></i> <span>Home</span></a>
+      <a href="../productdetailspages/productdetail.html" class="nav-btn"><i class="fas fa-plus-circle"></i> <span>Add Product</span></a>
+      <a href="/infopages/info.html" class="nav-btn"><i class="fas fa-info-circle"></i> <span>About Us</span></a>
+      <a href="../compititor a pages/compititor.html" class="nav-btn active"><i class="fas fa-chart-simple"></i> <span>Competitor</span></a>
+      <button class="nav-btn" id="navExportPdfBtn"><i class="fas fa-file-pdf"></i> <span>Export PDF</span></button>
+    </nav>
+  </header>
+
+  <main class="dashboard-main">
+    
+    <div class="mobile-welcome">
+      <i class="fas fa-calculator"></i>
+      <div>
+        <h3>Profit Calculator</h3>
+        <p>Calculate ROI, Margins & Break-even</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2><i class="fas fa-chart-line"></i> Profitability Analyzer</h2>
+        <p>Calculate profit margins, ROI, and break-even points instantly</p>
+      </div>
+      
+      <div class="calculator-grid">
+        <!-- Input Section -->
+        <div class="input-section">
+          <div class="input-group">
+            <label><i class="fas fa-box"></i> Product Cost (PKR)</label>
+            <div class="input-wrapper">
+              <span class="currency-symbol">₨</span>
+              <input type="number" id="productCost" placeholder="0.00" step="0.01" min="0" value="Enter prize">
+            </div>
+          </div>
+          
+          <div class="input-group">
+            <label><i class="fas fa-tag"></i> Selling Price (PKR)</label>
+            <div class="input-wrapper">
+              <span class="currency-symbol">₨</span>
+              <input type="number" id="sellingPrice" placeholder="0.00" step="0.01" min="0" value="Enter selling prize">
+            </div>
+          </div>
+          
+          <div class="input-group">
+            <label><i class="fas fa-truck"></i> Shipping Cost (PKR)</label>
+            <div class="input-wrapper">
+              <span class="currency-symbol">₨</span>
+              <input type="number" id="shippingCost" placeholder="0.00" step="0.01" min="0" value="Add shippingCost">
+            </div>
+          </div>
+          
+          <div class="input-group">
+            <label><i class="fas fa-percent"></i> Platform Fee (%)</label>
+            <div class="percentage-input">
+              <input type="number" id="platformFee" placeholder="0" step="0.1" min="0" max="100" value="Enter platform fee">
+              <span class="percentage-symbol">%</span>
+            </div>
+          </div>
+          
+          <div class="input-group">
+            <label><i class="fas fa-ad"></i> Marketing Cost (PKR)</label>
+            <div class="input-wrapper">
+              <span class="currency-symbol">₨</span>
+              <input type="number" id="marketingCost" placeholder="0.00" step="0.01" min="0" value="Enter marketing cost">
+            </div>
+          </div>
+          
+          <div class="input-group">
+            <label><i class="fas fa-chart-line"></i> Expected Units Sold</label>
+            <div class="input-wrapper">
+              <input type="number" id="unitsSold" placeholder="0" step="1" min="0" value="Enter Items">
+            </div>
+          </div>
+          
+          <div class="quick-actions">
+            <button class="quick-btn" data-preset="low"><i class="fas fa-chart-line"></i> Low Margin</button>
+            <button class="quick-btn" data-preset="medium"><i class="fas fa-chart-line"></i> Medium Margin</button>
+            <button class="quick-btn" data-preset="high"><i class="fas fa-chart-line"></i> High Margin</button>
+            <button class="quick-btn" id="resetCalculator"><i class="fas fa-undo-alt"></i> Reset</button>
+          </div>
+        </div>
+        
+        <!-- Results Section -->
+        <div class="results-panel">
+          <div class="result-card">
+            <div class="result-label">
+              <i class="fas fa-dollar-sign"></i>
+              <span>Profit Per Unit</span>
+            </div>
+            <div class="result-value" id="profitPerUnit">₨ 0.00</div>
+            <div class="result-sub">After all costs & fees</div>
+          </div>
+          
+          <div class="result-card">
+            <div class="result-label">
+              <i class="fas fa-chart-simple"></i>
+              <span>Gross Margin</span>
+            </div>
+            <div class="result-value" id="grossMargin">0%</div>
+            <div class="result-sub" id="marginBadge"></div>
+          </div>
+          
+          <div class="result-card">
+            <div class="result-label">
+              <i class="fas fa-chart-line"></i>
+              <span>Return on Investment (ROI)</span>
+            </div>
+            <div class="result-value" id="roi">0%</div>
+            <div class="result-sub">Total profit / total cost × 100</div>
+          </div>
+          
+          <div class="result-card">
+            <div class="result-label">
+              <i class="fas fa-chart-line"></i>
+              <span>Total Profit</span>
+            </div>
+            <div class="result-value" id="totalProfit">₨ 0.00</div>
+            <div class="result-sub">For <span id="unitsDisplay">100</span> units</div>
+          </div>
+          
+          <div class="result-card">
+            <div class="result-label">
+              <i class="fas fa-chart-line"></i>
+              <span>Break-even Point</span>
+            </div>
+            <div class="result-value" id="breakEven">0 units</div>
+            <div class="result-sub">Units needed to cover all costs</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Chart Section -->
+      <div class="chart-container">
+        <canvas id="profitChart" style="max-height: 300px; width: 100%;"></canvas>
+      </div>
+      
+      <!-- Keyboard Shortcuts Hint -->
+      <div class="keyboard-hint">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> Navigate inputs</span>
+        <span><kbd>Enter</kbd> Calculate</span>
+        <span><kbd>R</kbd> Reset all</span>
+        <span><kbd>Esc</kbd> Clear current field</span>
+      </div>
+    </div>
+    
+    <footer class="dashboard-footer">
+      <p><i class="fas fa-chart-line"></i> Profit Calculator — Real-time financial analytics | MAR Business Intelligence</p>
+      <div class="mar-footer">
+        <i class="fas fa-copyright"></i> All rights reserved — <strong>MAR</strong> (Muhammad Abubakr Rashid) • Intelligence Agency
+      </div>
+    </footer>
+  </main>
+</div>
+<!-- PDF Report Generator Script -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="../pdfganeratorpages/pdf.js"></script>
+<script src="calculator.js"></script>
+</body>
+</html>

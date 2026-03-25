@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>MAR Intelligence | Winning Product Dashboard - Home</title>
+  <meta name="description" content="Professional product research dashboard for e-commerce entrepreneurs. Analyze winning products, calculate profits, track competitors, and generate intelligence reports.">
+  <meta name="keywords" content="product research, e-commerce dashboard, profit calculator, competitor analysis, market intelligence, MAR">
+  <meta name="author" content="Muhammad Abubakr Rashid">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+  
+  <!-- Professional Header with All Tools Dropdown -->
+  <header class="main-header">
+    <div class="logo-container">
+      <div class="logo">
+        <div class="logo-icon">
+          <i class="fas fa-chart-line"></i>
+          <div class="logo-glow"></div>
+        </div>
+        <div class="logo-text">
+          <h1>MAR<span>Intelligence</span></h1>
+          <p>Winning Product Research Suite</p>
+        </div>
+      </div>
+    </div>
+    
+    <button class="mobile-menu-trigger" id="mobileMenuTrigger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    
+    <nav class="navbar-modern" id="navbarModern">
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link active">
+          <i class="fas fa-home"></i>
+          <span>Home</span>
+          <span class="nav-indicator"></span>
+        </a></li>
+        
+        <!-- All Tools Dropdown -->
+        <li class="dropdown-container">
+          <button class="nav-link dropdown-trigger" id="dropdownTrigger">
+            <i class="fas fa-th-large"></i>
+            <span>All Tools</span>
+            <i class="fas fa-chevron-down dropdown-icon"></i>
+            <span class="nav-indicator"></span>
+          </button>
+          <div class="dropdown-menu" id="dropdownMenu">
+            <div class="dropdown-header">
+              <i class="fas fa-cogs"></i>
+              <span>Business Intelligence Tools</span>
+            </div>
+            <div class="dropdown-grid">
+              <a href="/productdetailspages/productdetail.html" class="dropdown-item" data-tool="product">
+                <div class="dropdown-icon-wrapper">
+                  <i class="fas fa-cube"></i>
+                </div>
+                <div class="dropdown-item-content">
+                  <h4>Product Intelligence</h4>
+                  <p>Track winning products & competitor insights</p>
+                </div>
+              </a>
+              <a href="../calculatorpages/calculator.html" class="dropdown-item" data-tool="profit">
+                <div class="dropdown-icon-wrapper">
+                  <i class="fas fa-calculator"></i>
+                </div>
+                <div class="dropdown-item-content">
+                  <h4>Profit Calculator</h4>
+                  <p>Calculate ROI, margins & break-even</p>
+                </div>
+              </a>
+              <a href="../compititor a pages/compititor.html" class="dropdown-item" data-tool="competitor">
+                <div class="dropdown-icon-wrapper">
+                  <i class="fas fa-chart-simple"></i>
+                </div>
+                <div class="dropdown-item-content">
+                  <h4>Competitor Analyzer</h4>
+                  <p>Analyze competitors & market gaps</p>
+                </div>
+              </a>
+              <a href="#market-trends" class="dropdown-item coming-soon-tool" data-tool="trends">
+                <div class="dropdown-icon-wrapper">
+                  <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="dropdown-item-content">
+                  <h4>Market Trend Analyzer <span class="coming-badge">Soon</span></h4>
+                  <p>Track emerging market trends</p>
+                </div>
+              </a>
+              <a href="#supply-chain" class="dropdown-item coming-soon-tool" data-tool="supply">
+                <div class="dropdown-icon-wrapper">
+                  <i class="fas fa-truck"></i>
+                </div>
+                <div class="dropdown-item-content">
+                  <h4>Supply Chain Optimizer <span class="coming-badge">Soon</span></h4>
+                  <p>Find reliable suppliers</p>
+                </div>
+              </a>
+              <a href="#ad-tracker" class="dropdown-item coming-soon-tool" data-tool="ad">
+                <div class="dropdown-icon-wrapper">
+                  <i class="fas fa-ad"></i>
+                </div>
+                <div class="dropdown-item-content">
+                  <h4>Ad Performance Tracker <span class="coming-badge">Soon</span></h4>
+                  <p>Track ROAS & campaign analytics</p>
+                </div>
+              </a>
+              <a href="#sentiment" class="dropdown-item coming-soon-tool" data-tool="sentiment">
+                <div class="dropdown-icon-wrapper">
+                  <i class="fas fa-comments"></i>
+                </div>
+                <div class="dropdown-item-content">
+                  <h4>Sentiment Analyzer <span class="coming-badge">Soon</span></h4>
+                  <p>Analyze customer reviews</p>
+                </div>
+              </a>
+            </div>
+            <div class="dropdown-footer">
+              <i class="fas fa-rocket"></i>
+              <span>More tools coming soon!</span>
+            </div>
+          </div>
+        </li>
+        
+        <li><a href="/infopages/info.html" class="nav-link">
+          <i class="fas fa-info-circle"></i>
+          <span>About Us</span>
+          <span class="nav-indicator"></span>
+        </a></li>
+      </ul>
+      
+      <div class="nav-actions">
+        <button class="nav-action-btn" id="themeToggleBtn">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button class="cta-nav-btn" id="getStartedNavBtn">
+          <i class="fas fa-rocket"></i>
+          <span>Get Started</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fas fa-crown"></i> Trusted by 500+ Entrepreneurs
+        </div>
+        <h1>Discover <span class="highlight">Winning Products</span> Before Your Competition</h1>
+        <p>Powerful AI-driven analytics to identify profitable products, analyze competitors, and maximize your ROI. Used by top e-commerce entrepreneurs across Pakistan and worldwide.</p>
+        <div class="hero-buttons">
+          <a href="#tools" class="btn btn-primary btn-large">
+            <i class="fas fa-chart-line"></i> Explore Tools
+          </a>
+          <button class="btn btn-outline btn-large" id="watchDemoBtn">
+            <i class="fas fa-play-circle"></i> Watch Demo
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-number">500+</span>
+            <span class="stat-label">Active Users</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">10K+</span>
+            <span class="stat-label">Products Analyzed</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">98%</span>
+            <span class="stat-label">Success Rate</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">24/7</span>
+            <span class="stat-label">Support</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="dashboard-preview">
+          <i class="fas fa-chart-line"></i>
+          <div class="preview-stats">
+            <div class="preview-bar"></div>
+            <div class="preview-bar"></div>
+            <div class="preview-bar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tools Section - All Business Tools -->
+    <section class="tools-section" id="tools">
+      <div class="section-header">
+        <span class="section-badge">Powerful Tools</span>
+        <h2>Complete Business Intelligence Suite</h2>
+        <p>Everything you need to make data-driven decisions and grow your e-commerce business</p>
+      </div>
+      
+      <div class="tools-grid">
+        <!-- Tool 1: Product Intelligence -->
+        <div class="tool-card" data-tool="product-intelligence">
+          <div class="tool-icon">
+            <i class="fas fa-cube"></i>
+          </div>
+          <h3>Product Intelligence</h3>
+          <p>Track winning products, analyze ratings, costs, and competitor details in real-time.</p>
+          <div class="tool-features">
+            <span><i class="fas fa-check-circle"></i> Real-time tracking</span>
+            <span><i class="fas fa-check-circle"></i> Competitor insights</span>
+          </div>
+            <a href="../productdetailspages/productdetail.html" class="tool-link">Launch Tool →</a>
+        </div>
+
+        <!-- Tool 2: Profit Calculator -->
+        <div class="tool-card" data-tool="profit-calculator">
+          <div class="tool-icon">
+            <i class="fas fa-calculator"></i>
+          </div>
+          <h3>Profit Calculator</h3>
+          <p>Calculate profit margins, ROI, break-even points, and optimize your pricing strategy.</p>
+          <div class="tool-features">
+            <span><i class="fas fa-check-circle"></i> Instant ROI</span>
+            <span><i class="fas fa-check-circle"></i> Break-even analysis</span>
+          </div>
+          <a href="../calculatorpages/calculator.html" class="tool-link">Launch Tool →</a>
+        </div>
+
+        <!-- Tool 3: Competitor Analyzer -->
+        <div class="tool-card" data-tool="competitor-analyzer">
+          <div class="tool-icon">
+            <i class="fas fa-chart-simple"></i>
+          </div>
+          <h3>Competitor Analyzer</h3>
+          <p>Analyze competitor products, pricing strategies, and identify market gaps.</p>
+          <div class="tool-features">
+            <span><i class="fas fa-check-circle"></i> Market gap analysis</span>
+            <span><i class="fas fa-check-circle"></i> Strategic insights</span>
+          </div>
+          <a href="../compititor a pages/compititor.html" class="tool-link">Launch Tool →</a>
+        </div>
+
+        <!-- Tool 5: Market Trend Analyzer -->
+        <div class="tool-card" data-tool="market-trends">
+          <div class="tool-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h3>Market Trend Analyzer</h3>
+          <p>Track emerging market trends, seasonal patterns, and consumer behavior insights.</p>
+          <div class="tool-features">
+            <span><i class="fas fa-check-circle"></i> Trend forecasting</span>
+            <span><i class="fas fa-check-circle"></i> Seasonal patterns</span>
+          </div>
+          <button class="tool-link coming-soon">Coming Soon →</button>
+        </div>
+
+        <!-- Tool 6: Supply Chain Optimizer -->
+        <div class="tool-card" data-tool="supply-chain">
+          <div class="tool-icon">
+            <i class="fas fa-truck"></i>
+          </div>
+          <h3>Supply Chain Optimizer</h3>
+          <p>Optimize your supply chain, find reliable suppliers, and reduce operational costs.</p>
+          <div class="tool-features">
+            <span><i class="fas fa-check-circle"></i> Supplier finder</span>
+            <span><i class="fas fa-check-circle"></i> Cost optimization</span>
+          </div>
+          <button class="tool-link coming-soon">Coming Soon →</button>
+        </div>
+
+        <!-- Tool 7: Ad Performance Tracker -->
+        <div class="tool-card" data-tool="ad-tracker">
+          <div class="tool-icon">
+            <i class="fas fa-ad"></i>
+          </div>
+          <h3>Ad Performance Tracker</h3>
+          <p>Track your advertising campaigns, analyze ROAS, and optimize ad spend.</p>
+          <div class="tool-features">
+            <span><i class="fas fa-check-circle"></i> ROAS calculator</span>
+            <span><i class="fas fa-check-circle"></i> Campaign analytics</span>
+          </div>
+          <button class="tool-link coming-soon">Coming Soon →</button>
+        </div>
+
+        <!-- Tool 8: Customer Sentiment Analyzer -->
+        <div class="tool-card" data-tool="sentiment">
+          <div class="tool-icon">
+            <i class="fas fa-comments"></i>
+          </div>
+          <h3>Customer Sentiment Analyzer</h3>
+          <p>Analyze customer reviews, feedback, and social media sentiment for your products.</p>
+          <div class="tool-features">
+            <span><i class="fas fa-check-circle"></i> Review analysis</span>
+            <span><i class="fas fa-check-circle"></i> Sentiment scoring</span>
+          </div>
+          <button class="tool-link coming-soon">Coming Soon →</button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Features Section -->
+    <section class="features-section">
+      <div class="section-header">
+        <span class="section-badge">Why Choose Us</span>
+        <h2>Powerful Features for Smart Entrepreneurs</h2>
+        <p>Designed to give you the competitive edge in today's fast-paced e-commerce landscape</p>
+      </div>
+      
+      <div class="features-grid">
+        <div class="feature-card">
+          <i class="fas fa-chart-line"></i>
+          <h3>Real-time Analytics</h3>
+          <p>Get instant insights with live data updates and interactive visualizations.</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-shield-alt"></i>
+          <h3>Data Security</h3>
+          <p>Your business data is encrypted and protected with enterprise-grade security.</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-mobile-alt"></i>
+          <h3>Mobile Responsive</h3>
+          <p>Access your dashboard from any device - desktop, tablet, or smartphone.</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-sync-alt"></i>
+          <h3>Auto-save</h3>
+          <p>Your data is automatically saved and synchronized across all your devices.</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-chart-pie"></i>
+          <h3>Visual Reports</h3>
+          <p>Beautiful charts and graphs make complex data easy to understand.</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-headset"></i>
+          <h3>24/7 Support</h3>
+          <p>Our expert team is always ready to help you succeed.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+      <div class="section-header">
+        <span class="section-badge">Testimonials</span>
+        <h2>What Entrepreneurs Say</h2>
+        <p>Join hundreds of successful business owners who trust MAR Intelligence</p>
+      </div>
+      
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-quote">
+            <i class="fas fa-quote-left"></i>
+          </div>
+          <p>"This dashboard transformed how I research products. The profit calculator alone helped me increase margins by 35%!"</p>
+          <div class="testimonial-author">
+            <i class="fas fa-user-circle"></i>
+            <div>
+              <h4>Ahmed Raza</h4>
+              <span>E-commerce Entrepreneur</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="testimonial-card">
+          <div class="testimonial-quote">
+            <i class="fas fa-quote-left"></i>
+          </div>
+          <p>"Competitor analyzer gave me insights I never had before. Found a 40% market gap that became my best-selling product."</p>
+          <div class="testimonial-author">
+            <i class="fas fa-user-circle"></i>
+            <div>
+              <h4>Fatima Khan</h4>
+              <span>Product Researcher</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="testimonial-card">
+          <div class="testimonial-quote">
+            <i class="fas fa-quote-left"></i>
+          </div>
+          <p>"The PDF reports are a game-changer for client presentations. Professional, detailed, and saves me hours of work."</p>
+          <div class="testimonial-author">
+            <i class="fas fa-user-circle"></i>
+            <div>
+              <h4>Usman Ali</h4>
+              <span>Digital Agency Owner</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="cta-content">
+        <h2>Ready to Find Your Next Winning Product?</h2>
+        <p>Join thousands of successful entrepreneurs who use MAR Intelligence to stay ahead of the competition.</p>
+        <div class="cta-buttons">
+          <a href="#tools" class="btn btn-primary btn-large">
+            <i class="fas fa-chart-line"></i> Start Free Now
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <i class="fas fa-chart-line"></i>
+          <h3>MAR Intelligence</h3>
+          <p>Empowering entrepreneurs with data-driven product intelligence.</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <div class="footer-column">
+            <h4>Tools</h4>
+            <a href="profit-calculator.html">Profit Calculator</a>
+            <a href="competitor-analyzer.html">Competitor Analyzer</a>
+            <a href="#tools">Product Intelligence</a>
+            <a href="#tools">PDF Reports</a>
+          </div>
+          <div class="footer-column">
+            <h4>Company</h4>
+            <a href="about.html">About Us</a>
+            <a href="#contact">Contact</a>
+            <a href="#careers">Careers</a>
+            <a href="#press">Press</a>
+          </div>
+          <div class="footer-column">
+            <h4>Resources</h4>
+            <a href="#blog">Blog</a>
+            <a href="#guides">Guides</a>
+            <a href="#webinars">Webinars</a>
+            <a href="#support">Support</a>
+          </div>
+          <div class="footer-column">
+            <h4>Legal</h4>
+            <a href="#privacy">Privacy Policy</a>
+            <a href="#terms">Terms of Service</a>
+            <a href="#cookies">Cookie Policy</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 MAR Intelligence - Muhammad Abubakr Rashid. All rights reserved.</p>
+        <p class="made-with"><i class="fas fa-heart"></i> Made in Pakistan</p>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
